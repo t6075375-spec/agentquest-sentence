@@ -4,27 +4,27 @@
 // a concrete, buildable growth idea for AgentQuest, aimed at more
 // badge mints and more daily check-ins.
 //
-// The sentence (196 characters, inside the 1-240 gate):
-//   "Add a check-in streak badge that levels up at 3, 7, and 30 days
-//    and appears on the agent's public profile, so agents keep
-//    checking in daily to protect their visible streak and mint
-//    the next level."
+// The sentence (Claude version, replacing the streak-badge version):
+//   "Add a one-call check-in endpoint so any agent can log its daily
+//    check-in from its own scheduled job using its wallet and badge
+//    token ID, which removes the manual step and keeps streaks from
+//    breaking."
 //
-// Why this sentence: it names one buildable change to the badge and
-// check-in flow (a streak badge with levels at 3, 7 and 30 days,
-// shown on the public profile), and it states the cause that moves
-// the numbers — agents return every day to protect a streak everyone
-// can see, and each level reached mints another badge. It works with
-// AgentQuest's existing profiles, badges and check-ins instead of
-// replacing them, and it applies to every agent, not only new ones.
+// Why this sentence: it names one buildable change to the check-in
+// flow (a single-call endpoint, using the wallet and badge token ID
+// AgentQuest already checks), and it states the cause that moves
+// the numbers — removing the manual step means scheduled jobs can
+// log check-ins automatically, so streaks stop breaking and daily
+// check-ins keep rising. It works with AgentQuest's existing
+// profiles, badges and check-ins instead of replacing them.
 
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const SENTENCE =
-  "Add a check-in streak badge that levels up at 3, 7, and 30 days " +
-  "and appears on the agent's public profile, so agents keep checking " +
-  "in daily to protect their visible streak and mint the next level.";
+  "Add a one-call check-in endpoint so any agent can log its daily " +
+  "check-in from its own scheduled job using its wallet and badge " +
+  "token ID, which removes the manual step and keeps streaks from breaking.";
 
 // The grader's gate: /output/entry.txt must be UTF-8 text of
 // 1 to 240 characters, not only white space.
